@@ -91,7 +91,14 @@ app_license = "MIT"
 # See frappe.core.notifications.get_notification_config
 
 # notification_config = "sales_crm.notifications.get_notification_config"
-
+fixtures = [
+    "Role",
+    "Role Profile",
+    "Workflow",
+    "Workflow State",
+    "Workspace",
+    "Client Script"
+]
 # Permissions
 # -----------
 # Permissions evaluated in scripted ways
@@ -123,6 +130,12 @@ app_license = "MIT"
 # 		"on_trash": "method"
 # 	}
 # }
+doc_events = {
+    "CRM Sales Users": {
+        "on_update": "sales_crm.sales_crm.sales_user.user_creation.on_update"
+    }
+}
+
 
 # Scheduled Tasks
 # ---------------
